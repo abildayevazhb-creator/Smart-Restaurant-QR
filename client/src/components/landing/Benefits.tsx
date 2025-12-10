@@ -1,48 +1,69 @@
-import { TrendingUp, Zap, CreditCard, Users, Settings, BarChart3, ArrowUpRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { TrendingUp, Zap, CreditCard, Users, Settings, BarChart3, ChevronRight } from "lucide-react";
+import upsellImage from "@assets/generated_images/smartphone_showing_food_upsell_in_restaurant.png";
+import serviceImage from "@assets/generated_images/couple_scanning_qr_code_in_cafe.png";
+import paymentImage from "@assets/generated_images/smartphone_payment_success_screen.png";
+import managementImage from "@assets/generated_images/restaurant_manager_with_analytics_tablet.png";
 
 export function Benefits() {
+  const [activeTab, setActiveTab] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
   const benefits = [
     {
       icon: TrendingUp,
       title: "Рост среднего чека",
       description: "Умные рекомендации и красивые фото блюд мотивируют гостей заказывать больше.",
-      colSpan: "md:col-span-1"
+      image: upsellImage
     },
     {
       icon: Zap,
       title: "Ускорение обслуживания",
       description: "Гости не ждут меню и счет. Оборачиваемость столов вырастает в разы.",
-      colSpan: "md:col-span-1"
+      image: serviceImage
     },
     {
       icon: CreditCard,
       title: "Оплата без задержек",
       description: "Деньги поступают сразу. Никаких проблем с терминалами и поиском сдачи.",
-      colSpan: "md:col-span-1"
+      image: paymentImage
     },
     {
       icon: Users,
       title: "Оптимизация штата",
       description: "Официанты занимаются сервисом и гостеприимством, а не беготней с бумажками.",
-      colSpan: "md:col-span-2",
-      bg: "bg-[#101828] text-white",
-      iconColor: "text-[#0057FF]",
-      dark: true
+      image: managementImage
     },
     {
       icon: Settings,
       title: "Управление в 1 клик",
       description: "Меняйте цены, добавляйте стоп-листы и акции мгновенно со смартфона.",
-      colSpan: "md:col-span-1"
+      image: managementImage
+    },
+    {
+      icon: BarChart3,
+      title: "Прозрачная аналитика",
+      description: "Контролируйте бизнес 24/7. Все метрики как на ладони.",
+      image: managementImage
     }
   ];
+
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      setActiveTab((prev) => (prev + 1) % benefits.length);
+    }, 4000); // Switch every 4 seconds
+
+    return () => clearInterval(interval);
+  }, [isPaused, benefits.length]);
 
   return (
     <section id="features" className="py-24 bg-[#F3F4F6] relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-10 w-96 h-96 bg-[#0057FF]/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-10 w-72 h-72 bg-[#0057FF]/5 rounded-full blur-3xl"></div>
+        <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-[#0057FF]/5 rounded-full blur-[100px]"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0057FF]/5 rounded-full blur-[100px]"></div>
       </div>
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -52,64 +73,83 @@ export function Benefits() {
             <span className="text-[#0057FF]">уже сейчас</span>
           </h2>
           <p className="text-xl text-[#475467] font-medium max-w-2xl">
-            SR — это полный набор инструментов по автоматизации процессов и удвоению прибыли в заведении. Без сложных внедрений.
+            SR — это полный набор инструментов по автоматизации процессов и удвоению прибыли в заведении.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {benefits.map((benefit, index) => (
-            <div 
-              key={index} 
-              className={`
-                group relative p-8 rounded-[2rem] transition-all duration-300 hover:-translate-y-1
-                ${benefit.colSpan}
-                ${benefit.dark ? 'bg-[#101828] hover:shadow-[0_20px_40px_-15px_rgba(0,87,255,0.5)]' : 'bg-white hover:shadow-xl hover:shadow-gray-200/50 border border-gray-100'}
-              `}
-            >
-              <div className="flex flex-col h-full justify-between gap-8">
-                <div className="flex justify-between items-start">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column - List */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            {benefits.map((benefit, index) => (
+              <div 
+                key={index}
+                className={`
+                  group p-6 rounded-2xl cursor-pointer transition-all duration-300 border
+                  ${activeTab === index 
+                    ? 'bg-white border-[#0057FF] shadow-lg shadow-blue-500/10 scale-102' 
+                    : 'bg-transparent border-transparent hover:bg-white/50 hover:border-gray-200'}
+                `}
+                onClick={() => setActiveTab(index)}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+              >
+                <div className="flex items-start gap-4">
                   <div className={`
-                    w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110
-                    ${benefit.dark ? 'bg-white/10' : 'bg-[#F3F4F6]'}
+                    w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors
+                    ${activeTab === index ? 'bg-[#0057FF] text-white' : 'bg-gray-100 text-gray-500 group-hover:bg-white group-hover:text-[#0057FF]'}
                   `}>
-                    <benefit.icon className={`w-7 h-7 ${benefit.dark ? 'text-[#0057FF]' : 'text-[#101828]'}`} />
+                    <benefit.icon className="w-5 h-5" />
                   </div>
-                  <ArrowUpRight className={`w-6 h-6 transition-opacity opacity-0 group-hover:opacity-100 ${benefit.dark ? 'text-white' : 'text-[#101828]'}`} />
+                  <div>
+                    <h3 className={`text-lg font-bold mb-2 transition-colors ${activeTab === index ? 'text-[#101828]' : 'text-gray-500 group-hover:text-[#101828]'}`}>
+                      {benefit.title}
+                    </h3>
+                    <div className={`
+                      grid transition-all duration-300 ease-in-out
+                      ${activeTab === index ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}
+                    `}>
+                      <p className="overflow-hidden text-[#475467] leading-relaxed text-sm md:text-base">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronRight className={`
+                    w-5 h-5 ml-auto self-center transition-all duration-300
+                    ${activeTab === index ? 'opacity-100 text-[#0057FF] translate-x-0' : 'opacity-0 -translate-x-2'}
+                  `} />
                 </div>
-                
-                <div>
-                  <h3 className={`text-2xl font-bold mb-3 ${benefit.dark ? 'text-white' : 'text-[#101828]'}`}>
-                    {benefit.title}
-                  </h3>
-                  <p className={`font-medium leading-relaxed ${benefit.dark ? 'text-gray-400' : 'text-[#475467]'}`}>
+              </div>
+            ))}
+          </div>
+
+          {/* Right Column - Image */}
+          <div className="lg:col-span-7 relative h-[500px] md:h-[600px] rounded-[2.5rem] overflow-hidden bg-gray-900 shadow-2xl">
+            {benefits.map((benefit, index) => (
+              <div 
+                key={index}
+                className={`
+                  absolute inset-0 transition-all duration-700 ease-in-out transform
+                  ${activeTab === index ? 'opacity-100 translate-x-0 scale-100' : 'opacity-0 translate-x-10 scale-105 pointer-events-none'}
+                `}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+                <img 
+                  src={benefit.image} 
+                  alt={benefit.title} 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute bottom-0 left-0 p-8 md:p-12 z-20 transform transition-transform duration-500 delay-100">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0057FF] text-white text-sm font-bold mb-4">
+                    <benefit.icon className="w-4 h-4" />
+                    <span>{benefit.title}</span>
+                  </div>
+                  <p className="text-white/90 text-lg md:text-xl font-medium max-w-lg leading-relaxed">
                     {benefit.description}
                   </p>
                 </div>
               </div>
-            </div>
-          ))}
-          
-          {/* Last card - Analytics highlight */}
-          <div className="md:col-span-1 group relative p-1 rounded-[2rem] bg-gradient-to-br from-[#0057FF] to-[#00A3FF] hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-            <div className="bg-white h-full w-full rounded-[1.8rem] p-8 flex flex-col justify-between overflow-hidden relative">
-              <div className="relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-[#0057FF]/10 flex items-center justify-center mb-8">
-                  <BarChart3 className="w-7 h-7 text-[#0057FF]" />
-                </div>
-                <h3 className="text-2xl font-bold text-[#101828] mb-3">Прозрачная аналитика</h3>
-                <p className="text-[#475467] font-medium leading-relaxed">
-                  Контролируйте бизнес 24/7. Все метрики как на ладони.
-                </p>
-              </div>
-              {/* Decorative Chart BG */}
-              <div className="absolute bottom-0 right-0 w-32 h-32 opacity-10">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#0057FF] fill-current">
-                  <path d="M0 100L20 60L40 80L70 30L100 0V100H0Z" />
-                </svg>
-              </div>
-            </div>
+            ))}
           </div>
-
         </div>
       </div>
     </section>
