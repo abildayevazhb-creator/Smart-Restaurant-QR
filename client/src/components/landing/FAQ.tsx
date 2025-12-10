@@ -8,41 +8,41 @@ import {
 export function FAQ() {
   const faqs = [
     {
-      q: "Нужно ли специальное оборудование?",
-      a: "Нет, Smart Restaurant работает в облаке. Вам нужен только компьютер или планшет для администратора. Гости используют свои смартфоны."
+      q: "Нужно покупать оборудование?",
+      a: "Нет! Работает на любом ноутбуке или планшете. А гости вообще используют свои телефоны. Экономия с первого дня."
     },
     {
-      q: "Нужно ли гостю скачивать приложение?",
-      a: "Нет! Это наше главное преимущество. Меню открывается в браузере сразу после сканирования QR-кода."
+      q: "Нужно скачивать приложение?",
+      a: "Никаких приложений! Камера -> QR -> Меню в браузере. Это работает мгновенно и не бесит гостей."
     },
     {
-      q: "Можно ли менять меню самостоятельно?",
-      a: "Да, у вас будет удобная админ-панель. Изменения цен, фото или стоп-листа обновляются у гостей мгновенно."
+      q: "Я смогу сам менять цены?",
+      a: "Конечно. У вас будет админка, где можно менять цены, фото и стоп-лист хоть каждые 5 минут."
     },
     {
-      q: "Как быстро можно подключиться?",
-      a: "Регистрация занимает 2 минуты. Создание меню зависит от количества позиций, обычно это занимает 1-2 часа."
+      q: "Долго подключать?",
+      a: "Регистрация — 2 минуты. Заполнение меню — 1-2 часа. Завтра уже можете принимать первые QR-заказы."
     },
     {
-      q: "Как проходит оплата?",
-      a: "Мы подключаем интернет-эквайринг. Деньги поступают на ваш расчетный счет на следующий рабочий день."
+      q: "Как я получу деньги?",
+      a: "Деньги падают на ваш счет на следующий день. Все прозрачно, официально и безопасно."
     }
   ];
 
   return (
-    <section id="faq" className="py-24 bg-[#F5F7FA]">
+    <section id="faq" className="py-24 bg-white">
       <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#101828] mb-12 text-center font-['Plus_Jakarta_Sans']">
-          Частые вопросы
+        <h2 className="text-4xl md:text-5xl font-black text-[#502314] mb-12 text-center font-['Plus_Jakarta_Sans'] uppercase">
+          Вопросы?<br/>Есть ответы!
         </h2>
 
         <Accordion type="single" collapsible className="w-full space-y-4">
           {faqs.map((faq, i) => (
-            <AccordionItem key={i} value={`item-${i}`} className="bg-white px-6 rounded-xl border border-gray-200 shadow-sm data-[state=open]:border-[#0057FF] transition-all">
-              <AccordionTrigger className="text-lg font-medium text-[#101828] hover:text-[#0057FF] py-6 text-left">
+            <AccordionItem key={i} value={`item-${i}`} className="bg-[#FBF6EF] px-8 rounded-3xl border-none data-[state=open]:bg-[#502314] data-[state=open]:text-white transition-colors duration-300">
+              <AccordionTrigger className="text-xl font-bold text-[#502314] data-[state=open]:text-white py-6 text-left hover:no-underline">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="text-gray-600 pb-6 leading-relaxed text-base">
+              <AccordionContent className="text-[#502314]/80 data-[state=open]:text-white/80 pb-8 text-lg font-medium leading-relaxed">
                 {faq.a}
               </AccordionContent>
             </AccordionItem>

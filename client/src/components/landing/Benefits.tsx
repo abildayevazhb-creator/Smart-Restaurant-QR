@@ -4,45 +4,46 @@ export function Benefits() {
   const benefits = [
     {
       icon: TrendingUp,
-      title: "+10–30% рост продаж",
-      description: "Гости заказывают больше благодаря красивому меню и upsell-предложениям."
+      title: "+30% к продажам",
+      description: "Гости заказывают больше благодаря аппетитному меню и подсказкам."
     },
     {
       icon: Clock,
-      title: "Быстрее обслуживание",
-      description: "Никакого ожидания официанта. Заказ отправляется на кухню мгновенно."
+      title: "Молниеносный сервис",
+      description: "Никакого ожидания. Заказ улетает на кухню быстрее, чем вы скажете «Ого»."
     },
     {
       icon: CreditCard,
-      title: "Оплата без ошибок",
-      description: "Гости оплачивают сами при заказе. Исключены ошибки с счетами и сдачей."
+      title: "Оплата без суеты",
+      description: "Гости оплачивают сами. Никаких ошибок со сдачей и терминалами."
     },
     {
       icon: Users,
-      title: "Меньше персонала",
-      description: "Один официант может обслуживать в 2 раза больше столов."
+      title: "Команда на расслабоне",
+      description: "Официанты не бегают с блокнотами, а заботятся о гостях."
     },
     {
       icon: RefreshCw,
-      title: "Актуальное меню",
-      description: "Меняйте цены и стоп-лист за секунды. Никаких зачеркиваний в бумажном меню."
+      title: "Живое меню",
+      description: "Меняйте цены и стоп-лист за секунду. Бумага — это прошлый век."
     },
     {
       icon: BarChart3,
       title: "Полный контроль",
-      description: "Прозрачная аналитика продаж, среднего чека и популярных позиций."
+      description: "Видно каждый рубль. Аналитика, которая понятна с первого взгляда."
     }
   ];
 
   return (
-    <section id="features" className="py-24 bg-white">
+    <section id="features" className="py-24 bg-white rounded-t-[3rem] -mt-10 relative z-10 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#101828] mb-4 font-['Plus_Jakarta_Sans']">
-            Что вы получаете в первый же месяц
+          <h2 className="text-4xl md:text-5xl font-black text-[#502314] mb-6 font-['Plus_Jakarta_Sans'] uppercase">
+            Вкусные результаты<br/>
+            <span className="text-[#F58025]">в первый месяц</span>
           </h2>
-          <p className="text-lg text-gray-600">
-            Система окупается за несколько дней и начинает приносить чистую прибыль
+          <p className="text-xl text-[#502314]/70 font-medium">
+            Система окупается за пару дней и начинает жарить прибыль
           </p>
         </div>
 
@@ -50,13 +51,13 @@ export function Benefits() {
           {benefits.map((benefit, index) => (
             <div 
               key={index} 
-              className="group p-8 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-xl hover:border-blue-100 transition-all duration-300"
+              className="group p-8 rounded-3xl border-2 border-[#FBF6EF] bg-[#FBF6EF] hover:border-[#F58025] transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-6 group-hover:bg-[#0057FF] transition-colors duration-300">
-                <benefit.icon className="w-6 h-6 text-[#0057FF] group-hover:text-white transition-colors duration-300" />
+              <div className="w-14 h-14 rounded-2xl bg-[#D62300] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg rotate-3 group-hover:rotate-0">
+                <benefit.icon className="w-7 h-7 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-[#101828] mb-3">{benefit.title}</h3>
-              <p className="text-gray-600 leading-relaxed">{benefit.description}</p>
+              <h3 className="text-2xl font-black text-[#502314] mb-3 uppercase tracking-tight">{benefit.title}</h3>
+              <p className="text-[#502314]/70 leading-relaxed font-medium">{benefit.description}</p>
             </div>
           ))}
         </div>

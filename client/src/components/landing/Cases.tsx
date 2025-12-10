@@ -3,36 +3,36 @@ export function Cases() {
     {
       type: "Фудкорт",
       metric: "+27%",
-      desc: "Рост выручки за первый месяц",
-      bg: "bg-blue-50"
+      desc: "Выручка вверх",
+      bg: "bg-[#F58025]"
     },
     {
       type: "Столовая",
       metric: "−30%",
-      desc: "Снижение нагрузки на кассиров",
-      bg: "bg-green-50"
+      desc: "Очередей меньше",
+      bg: "bg-[#D62300]"
     },
     {
       type: "Кофейня",
       metric: "+18%",
-      desc: "Рост повторных заказов",
-      bg: "bg-purple-50"
+      desc: "Возврат гостей",
+      bg: "bg-[#502314]"
     }
   ];
 
   return (
-    <section id="cases" className="py-24 bg-white">
+    <section id="cases" className="py-24 bg-[#FBF6EF]">
       <div className="container mx-auto px-4 md:px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#101828] mb-12 text-center font-['Plus_Jakarta_Sans']">
-          Результаты наших клиентов
+        <h2 className="text-4xl md:text-5xl font-black text-[#502314] mb-16 text-center font-['Plus_Jakarta_Sans'] uppercase">
+          Цифры говорят<br/>сами за себя
         </h2>
 
         <div className="grid md:grid-cols-3 gap-8">
           {cases.map((item, i) => (
-            <div key={i} className={`p-8 rounded-3xl ${item.bg} border border-transparent hover:border-gray-200 transition-colors`}>
-              <div className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4">{item.type}</div>
-              <div className="text-5xl md:text-6xl font-bold text-[#101828] mb-4 tracking-tight">{item.metric}</div>
-              <p className="text-lg text-gray-700 font-medium">{item.desc}</p>
+            <div key={i} className={`p-10 rounded-[2.5rem] ${item.bg} text-white transform hover:scale-105 transition-transform duration-300 shadow-xl`}>
+              <div className="text-sm font-bold uppercase tracking-widest opacity-80 mb-6 border-b border-white/20 pb-2 inline-block">{item.type}</div>
+              <div className="text-7xl font-black mb-4 tracking-tighter">{item.metric}</div>
+              <p className="text-2xl font-bold">{item.desc}</p>
             </div>
           ))}
         </div>
