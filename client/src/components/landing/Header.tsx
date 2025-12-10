@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import logo from "@assets/chocoholding_logo_1765368458957.jpeg";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,8 +11,11 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#F3F4F6] text-[#101828] border-b border-gray-200">
       <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
         <Link href="/">
-          <a className="text-2xl font-bold uppercase tracking-tight text-[#0057FF] hover:opacity-90 transition-opacity">
-            Smart Restaurant
+          <a className="flex items-center gap-3 hover:opacity-90 transition-opacity">
+            <img src={logo} alt="Smart Restaurant" className="w-8 h-8 object-contain" />
+            <span className="text-xl md:text-2xl font-bold uppercase tracking-tight text-[#0057FF]">
+              Smart Restaurant
+            </span>
           </a>
         </Link>
 

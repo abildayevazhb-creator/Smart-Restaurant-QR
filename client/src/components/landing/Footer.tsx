@@ -1,11 +1,16 @@
+import logo from "@assets/chocoholding_logo_1765368458957.jpeg";
+
 export function Footer() {
   return (
     <footer className="bg-[#101828] text-white pt-20 pb-10">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="md:col-span-1">
-            <div className="text-2xl font-bold uppercase tracking-tight text-[#0057FF] mb-6">
-              Smart Restaurant
+            <div className="flex items-center gap-3 mb-6">
+              <img src={logo} alt="Smart Restaurant" className="w-8 h-8 object-contain" />
+              <span className="text-2xl font-bold uppercase tracking-tight text-[#0057FF]">
+                Smart Restaurant
+              </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed font-medium">
               Делаем рестораны быстрее, прибыльнее и современнее. Никакой скуки, только бизнес.
