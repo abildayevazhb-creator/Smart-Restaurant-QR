@@ -17,17 +17,17 @@ export function Header() {
 
         {/* Desktop Menu */}
         <nav className="hidden md:flex items-center gap-8">
-          <a href="#features" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Возможности</a>
-          <a href="#pricing" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Пакеты услуг</a>
-          <a href="#faq" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">FAQ</a>
-          <a href="#education" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Обучение</a>
+          <a href="#features" className="text-base font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Возможности</a>
+          <a href="#pricing" className="text-base font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Пакеты услуг</a>
+          <a href="#faq" className="text-base font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">FAQ</a>
+          <a href="#education" className="text-base font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Обучение</a>
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button variant="ghost" className="text-[#101828] font-semibold hover:bg-[#0057FF]/10 hover:text-[#0057FF]">
+          <Button variant="ghost" className="text-base text-[#101828] font-semibold hover:bg-[#0057FF]/10 hover:text-[#0057FF]">
             Войти
           </Button>
-          <Button className="bg-[#0057FF] hover:bg-[#004ad9] text-white font-bold rounded-full px-8 shadow-md hover:shadow-lg transition-all">
+          <Button className="text-base bg-[#0057FF] hover:bg-[#004ad9] text-white font-bold rounded-full px-8 shadow-md hover:shadow-lg transition-all">
             Регистрация
           </Button>
         </div>
@@ -41,15 +41,15 @@ export function Header() {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden bg-[#F3F4F6] border-b border-gray-200 py-4 px-4 flex flex-col gap-4 animate-in slide-in-from-top-5">
-          <a href="#features" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Возможности</a>
-          <a href="#pricing" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Пакеты услуг</a>
-          <a href="#faq" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>FAQ</a>
-          <a href="#education" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Обучение</a>
+          <a href="#features" className="text-base font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Возможности</a>
+          <a href="#pricing" className="text-base font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Пакеты услуг</a>
+          <a href="#faq" className="text-base font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>FAQ</a>
+          <a href="#education" className="text-base font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Обучение</a>
           <div className="flex flex-col gap-3 mt-2">
-            <Button variant="ghost" className="text-[#101828] font-semibold w-full justify-start">
+            <Button variant="ghost" className="text-base text-[#101828] font-semibold w-full justify-start">
               Войти
             </Button>
-            <Button className="bg-[#0057FF] hover:bg-[#004ad9] text-white font-bold w-full rounded-full">
+            <Button className="text-base bg-[#0057FF] hover:bg-[#004ad9] text-white font-bold w-full rounded-full">
               Регистрация
             </Button>
           </div>
