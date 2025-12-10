@@ -13,7 +13,7 @@ export function Header() {
         <Link href="/">
           <a className="flex items-center gap-3 hover:opacity-90 transition-opacity">
             <img src={logo} alt="Smart Restaurant" className="w-8 h-8 object-contain mix-blend-multiply" />
-            <span className="text-xl md:text-2xl font-bold uppercase tracking-tight text-[#0057FF]">
+            <span className="text-xl md:text-2xl font-bold uppercase tracking-tight text-[#101828]">
               Smart Restaurant
             </span>
           </a>

@@ -8,7 +8,7 @@ export function Footer() {
           <div className="md:col-span-1">
             <div className="flex items-center gap-3 mb-6">
               <img src={logo} alt="Smart Restaurant" className="w-8 h-8 object-contain" />
-              <span className="text-2xl font-bold uppercase tracking-tight text-[#0057FF]">
+              <span className="text-2xl font-bold uppercase tracking-tight text-white">
                 Smart Restaurant
               </span>
             </div>
