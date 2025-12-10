@@ -39,11 +39,11 @@ export function Benefits() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-[#101828] mb-6 font-['Golos_Text']">
-            Результаты<br/>
-            <span className="text-[#0057FF]">в первый месяц</span>
+            Получайте максимум<br/>
+            <span className="text-[#0057FF]">уже сейчас</span>
           </h2>
           <p className="text-xl text-[#475467] font-medium">
-            Система окупается за пару дней и начинает приносить прибыль
+            SR — это полный набор инструментов по автоматизации процессов и удвоению прибыли в заведении
           </p>
         </div>
 
