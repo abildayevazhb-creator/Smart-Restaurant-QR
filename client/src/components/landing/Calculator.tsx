@@ -29,7 +29,7 @@ export function Calculator() {
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-black mb-16 text-center font-['Golos_Text']">
+          <h2 className="text-4xl md:text-6xl font-black mb-16 text-center font-['Golos_Text'] text-white">
             Рассчитайте выгоду<br/>для вашего заведения
           </h2>
 
