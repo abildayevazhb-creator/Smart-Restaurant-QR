@@ -1,110 +1,130 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calculator as CalcIcon } from "lucide-react";
 
 export function Calculator() {
-  const [result, setResult] = useState<{ revenue: number, savings: number } | null>(null);
+  const [orders, setOrders] = useState(50);
+  const [check, setCheck] = useState(1500);
+  const [revenue, setRevenue] = useState(0);
+  const [savings, setSavings] = useState(0);
 
-  const calculate = (e: React.FormEvent) => {
-    e.preventDefault();
-    const form = e.target as HTMLFormElement;
-    const orders = Number((form.elements.namedItem('orders') as HTMLInputElement).value);
-    const check = Number((form.elements.namedItem('check') as HTMLInputElement).value);
-    
-    const currentRevenue = orders * check * 30; // Monthly
-    const growth = currentRevenue * 0.20;
-    const savings = currentRevenue * 0.05; // Mock savings
-
-    setResult({
-      revenue: growth,
-      savings: savings
-    });
-  };
+  useEffect(() => {
+    // Logic:
+    // Monthly Revenue = Orders * Check * 30
+    // Growth with Smart Restaurant = 20% of Monthly Revenue
+    // Staff Savings = 5% of Monthly Revenue (approx 1 waiter salary equivalent)
+    const monthly = orders * check * 30;
+    setRevenue(Math.round(monthly * 0.20));
+    setSavings(Math.round(monthly * 0.05));
+  }, [orders, check]);
 
   return (
-    <section className="py-24 bg-[#101828] text-white overflow-hidden relative">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#0057FF] rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#3B82F6] rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
+    <section className="py-24 bg-[#101828] text-white relative overflow-hidden">
+      {/* Background Gradients */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0057FF] rounded-full blur-[150px] opacity-20 pointer-events-none translate-x-1/2 -translate-y-1/2"></div>
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#3B82F6] rounded-full blur-[150px] opacity-10 pointer-events-none -translate-x-1/2 translate-y-1/2"></div>
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-black mb-8 font-['Golos_Text'] leading-tight">
-                Посчитайте<br/>свою <span className="text-[#0057FF]">выгоду</span>
-              </h2>
-              <p className="text-gray-300 mb-10 text-xl font-medium max-w-md">
-                Введи пару цифр и узнай, сколько денег ты теряешь без Smart Restaurant.
-              </p>
-              
-              {result ? (
-                <div className="space-y-6 animate-in zoom-in-95 duration-500">
-                  <div className="p-8 bg-white/5 rounded-3xl backdrop-blur-md border border-white/10">
-                    <div className="text-sm text-gray-400 font-bold uppercase tracking-wider mb-2">Рост выручки в месяц</div>
-                    <div className="text-5xl font-bold text-[#4ADE80]">+{result.revenue.toLocaleString()} ₽</div>
-                  </div>
-                  <div className="p-8 bg-white/5 rounded-3xl backdrop-blur-md border border-white/10">
-                    <div className="text-sm text-gray-400 font-bold uppercase tracking-wider mb-2">Экономия на персонале</div>
-                    <div className="text-5xl font-bold text-[#60A5FA]">{result.savings.toLocaleString()} ₽</div>
-                  </div>
-                  <Button 
-                    onClick={() => setResult(null)}
-                    variant="ghost" 
-                    className="w-full text-white hover:bg-white/10 hover:text-white h-12 rounded-xl font-bold"
-                  >
-                    Посчитать заново
-                  </Button>
-                </div>
-              ) : (
-                <div className="hidden lg:flex items-center gap-6 opacity-50">
-                  <div className="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center border-2 border-white/10">
-                    <CalcIcon className="w-10 h-10" />
-                  </div>
-                  <span className="font-bold text-xl max-w-[200px]">Заполни форму справа и жми кнопку</span>
-                </div>
-              )}
-            </div>
+          <h2 className="text-4xl md:text-5xl font-black mb-16 text-center font-['Golos_Text']">
+            Рассчитайте выгоду<br/>для вашего заведения
+          </h2>
 
-            <div className="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-2xl text-[#101828]">
-              <form onSubmit={calculate} className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="orders" className="text-[#101828] font-bold">Заказов в день</Label>
-                  <Input id="orders" name="orders" type="number" placeholder="150" required className="h-14 bg-gray-50 border-gray-200 text-[#101828] text-lg rounded-xl focus:ring-[#0057FF]" />
+          <div className="grid lg:grid-cols-12 gap-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-[3rem] p-8 md:p-12 shadow-2xl">
+            
+            {/* Input Section */}
+            <div className="lg:col-span-7 space-y-10">
+              <div className="space-y-6">
+                <div className="flex justify-between items-center mb-2">
+                  <Label className="text-xl font-bold text-white">Количество заказов в день</Label>
+                  <div className="text-2xl font-black text-[#0057FF] bg-white px-4 py-1 rounded-lg">{orders}</div>
                 </div>
-                
-                <div className="space-y-2">
-                  <Label htmlFor="check" className="text-[#101828] font-bold">Средний чек (₽)</Label>
-                  <Input id="check" name="check" type="number" placeholder="1200" required className="h-14 bg-gray-50 border-gray-200 text-[#101828] text-lg rounded-xl focus:ring-[#0057FF]" />
+                <Slider 
+                  value={[orders]} 
+                  onValueChange={(val) => setOrders(val[0])} 
+                  max={500} 
+                  step={10} 
+                  className="py-4"
+                />
+                <div className="flex justify-between text-sm text-gray-400 font-medium">
+                  <span>10</span>
+                  <span>500+</span>
                 </div>
+              </div>
 
-                <div className="space-y-2">
-                  <Label className="text-[#101828] font-bold">Формат</Label>
-                  <Select name="format">
-                    <SelectTrigger className="h-14 bg-gray-50 border-gray-200 text-[#101828] text-lg rounded-xl focus:ring-[#0057FF]">
+              <div className="space-y-6">
+                <div className="flex justify-between items-center mb-2">
+                  <Label className="text-xl font-bold text-white">Средний чек (₸)</Label>
+                  <div className="text-2xl font-black text-[#0057FF] bg-white px-4 py-1 rounded-lg">{check.toLocaleString()} ₸</div>
+                </div>
+                <Slider 
+                  value={[check]} 
+                  onValueChange={(val) => setCheck(val[0])} 
+                  max={10000} 
+                  step={100} 
+                  className="py-4"
+                />
+                <div className="flex justify-between text-sm text-gray-400 font-medium">
+                  <span>500 ₸</span>
+                  <span>10 000+ ₸</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <Label className="text-lg font-bold text-white">Тип заведения</Label>
+                  <Select defaultValue="cafe">
+                    <SelectTrigger className="h-14 bg-white/10 border-white/20 text-white text-lg rounded-xl focus:ring-[#0057FF]">
                       <SelectValue placeholder="Выберите тип" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="cafe">Кафе / Ресторан</SelectItem>
                       <SelectItem value="fastfood">Фастфуд</SelectItem>
-                      <SelectItem value="coffeeshop">Кофейня</SelectItem>
-                      <SelectItem value="bar">Бар</SelectItem>
+                      <SelectItem value="coffee">Кофейня</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
+                <div className="space-y-3">
+                  <Label className="text-lg font-bold text-white">Сотрудников</Label>
+                  <Input 
+                    type="number" 
+                    defaultValue="5" 
+                    className="h-14 bg-white/10 border-white/20 text-white text-lg rounded-xl focus:ring-[#0057FF]"
+                  />
+                </div>
+              </div>
+            </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="staff" className="text-[#101828] font-bold">Сотрудников в смене</Label>
-                  <Input id="staff" name="staff" type="number" placeholder="5" className="h-14 bg-gray-50 border-gray-200 text-[#101828] text-lg rounded-xl focus:ring-[#0057FF]" />
+            {/* Result Section */}
+            <div className="lg:col-span-5 flex flex-col justify-center bg-[#0057FF] rounded-[2.5rem] p-8 md:p-10 text-white relative overflow-hidden shadow-lg">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full blur-[60px] translate-x-1/2 -translate-y-1/2"></div>
+              
+              <div className="relative z-10 space-y-8">
+                <div>
+                  <div className="text-white/80 font-bold uppercase tracking-wider text-sm mb-2">Рост выручки в месяц</div>
+                  <div className="text-5xl md:text-6xl font-black tracking-tight">
+                    +{revenue.toLocaleString()} ₸
+                  </div>
                 </div>
 
-                <Button type="submit" size="lg" className="w-full h-16 bg-[#0057FF] hover:bg-[#004ad9] text-white text-xl font-bold rounded-full mt-4 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
-                  Рассчитать прибыль
+                <div className="w-full h-px bg-white/20"></div>
+
+                <div>
+                  <div className="text-white/80 font-bold uppercase tracking-wider text-sm mb-2">Экономия на ФОТ</div>
+                  <div className="text-4xl font-black tracking-tight opacity-90">
+                    {savings.toLocaleString()} ₸
+                  </div>
+                </div>
+                
+                <Button className="w-full h-16 bg-white text-[#0057FF] hover:bg-gray-100 text-xl font-bold rounded-2xl shadow-xl mt-4">
+                  Начать зарабатывать
                 </Button>
-              </form>
+              </div>
             </div>
+
           </div>
         </div>
       </div>
