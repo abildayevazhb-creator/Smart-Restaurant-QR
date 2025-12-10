@@ -3,7 +3,7 @@ import { TrendingUp, Zap, CreditCard, Users, Settings, BarChart3, ChevronRight }
 import upsellImage from "@assets/generated_images/smartphone_showing_food_upsell_in_restaurant.png";
 import serviceImage from "@assets/generated_images/couple_scanning_qr_code_in_cafe.png";
 import paymentImage from "@assets/generated_images/smartphone_payment_success_screen.png";
-import staffImage from "@assets/generated_images/happy_waiter_serving_food_to_smiling_guests.png";
+import marketingImage from "@assets/generated_images/digital_marketing_dashboard_on_tablet.png";
 import managementImage from "@assets/generated_images/smartphone_showing_menu_management_app.png";
 import analyticsImage from "@assets/generated_images/laptop_screen_displaying_growth_chart.png";
 
@@ -32,9 +32,9 @@ export function Benefits() {
     },
     {
       icon: Users,
-      title: "Оптимизация штата",
-      description: "Официанты занимаются сервисом и гостеприимством, а не беготней с бумажками.",
-      image: staffImage
+      title: "Точечный маркетинг",
+      description: "Забудьте о сливе бюджета. Собирайте базу гостей и возвращайте их персональными предложениями. Система подскажет, какой инструмент сработает для каждого сегмента.",
+      image: marketingImage
     },
     {
       icon: Settings,
