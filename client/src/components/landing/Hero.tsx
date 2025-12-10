@@ -13,21 +13,12 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-4xl md:text-5xl lg:text-7xl font-bold text-[#101828] leading-[1.1] mb-8 font-['Plus_Jakarta_Sans'] tracking-tight"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#101828] leading-[1.1] mb-8 font-['Plus_Jakarta_Sans'] tracking-tight"
             >
-              Вкусно.<br/>
-              Быстро.<br/>
-              <span className="text-[#0057FF]">Прибыльно.</span>
+              Удваивайте прибыль<br/>
+              с новыми возможностями<br/>
+              <span className="text-[#0057FF]">Smart Restaurant</span>
             </motion.h1>
-            
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-lg md:text-xl text-[#475467] mb-10 leading-relaxed font-medium max-w-lg"
-            >
-              Smart Restaurant позволяет гостям сразу оплачивать заказ через QR-меню, а вам — сокращать расходы и увеличивать продажи.
-            </motion.p>
             
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
