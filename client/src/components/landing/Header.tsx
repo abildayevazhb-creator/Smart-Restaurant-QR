@@ -18,7 +18,7 @@ export function Header() {
         {/* Desktop Menu */}
         <nav className="hidden md:flex items-center gap-8">
           <a href="#features" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Возможности</a>
-          <a href="#pricing" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Тарифы</a>
+          <a href="#pricing" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Пакеты услуг</a>
           <a href="#faq" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">FAQ</a>
           <a href="#education" className="text-sm font-semibold text-[#101828] hover:text-[#0057FF] transition-colors">Обучение</a>
         </nav>
@@ -42,7 +42,7 @@ export function Header() {
       {isOpen && (
         <div className="md:hidden bg-[#F3F4F6] border-b border-gray-200 py-4 px-4 flex flex-col gap-4 animate-in slide-in-from-top-5">
           <a href="#features" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Возможности</a>
-          <a href="#pricing" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Тарифы</a>
+          <a href="#pricing" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Пакеты услуг</a>
           <a href="#faq" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>FAQ</a>
           <a href="#education" className="text-sm font-semibold text-[#101828]" onClick={() => setIsOpen(false)}>Обучение</a>
           <div className="flex flex-col gap-3 mt-2">

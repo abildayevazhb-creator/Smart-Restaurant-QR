@@ -26,7 +26,7 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-lg md:text-xl text-[#475467] mb-10 leading-relaxed font-medium max-w-lg"
             >
-              Smart Restaurant — это современная система QR-заказов. Гости платят сразу, а вы получаете выручку без ожиданий.
+              Smart Restaurant позволяет гостям сразу оплачивать заказ через QR-меню, а вам — сокращать расходы и увеличивать продажи.
             </motion.p>
             
             <motion.div 
@@ -39,7 +39,7 @@ export function Hero() {
                 Создать меню
               </Button>
               <Button size="lg" variant="outline" className="border-2 border-[#101828] text-[#101828] bg-transparent hover:bg-[#101828]/5 font-bold h-16 px-10 text-xl rounded-full">
-                Рассчитать выгоду
+                Посчитать прибыль
                 <ArrowRight className="ml-2 w-6 h-6" />
               </Button>
             </motion.div>
@@ -49,14 +49,21 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative"
+            className="relative flex justify-center"
           >
             <div className="absolute -inset-4 bg-[#0057FF] rounded-full blur-3xl -z-10 opacity-20"></div>
-            <img 
-              src={heroImage} 
-              alt="Smart Restaurant Workflow" 
-              className="w-full h-auto object-contain rounded-3xl shadow-2xl border-4 border-white"
-            />
+            <div className="relative w-[300px] h-[533px] rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl bg-black">
+              <iframe 
+                width="100%" 
+                height="100%" 
+                src="https://www.youtube.com/embed/1w5xeMKjrHg?autoplay=1&mute=1&loop=1&playlist=1w5xeMKjrHg&controls=0&showinfo=0&rel=0" 
+                title="Smart Restaurant Demo" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowFullScreen
+                className="w-full h-full object-cover"
+              ></iframe>
+            </div>
           </motion.div>
         </div>
       </div>
