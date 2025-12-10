@@ -2,8 +2,8 @@ import imLogo from "@assets/generated_images/minimalist_logo_for_i'm_cafe.png";
 import travelersLogo from "@assets/generated_images/logo_for_traveler's_coffee.png";
 import mammaMiaLogo from "@assets/generated_images/logo_for_mamma_mia_group.png";
 import bahandiLogo from "@assets/generated_images/logo_for_bahandi_burger.png";
-import mixueLogo from "@assets/generated_images/logo_for_mixue_ice_cream_&_tea.png";
-import lanzhouLogo from "@assets/generated_images/logo_for_lanzhou_noodle.png";
+import mixueLogo from "@assets/mixue-ice-cream4751.logowik.com_1765363103584.webp";
+import lanzhouLogo from "@assets/lanzhou_logo_oldnew_1765363212932.webp";
 
 export function Trust() {
   const brands = [
