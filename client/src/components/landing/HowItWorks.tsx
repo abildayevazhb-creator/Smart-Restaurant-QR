@@ -28,7 +28,7 @@ export function HowItWorks() {
     <section className="py-24 bg-[#F3F4F6] overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#101828] mb-6 font-['Plus_Jakarta_Sans']">
+          <h2 className="text-4xl md:text-5xl font-black text-[#101828] mb-6 font-['Golos_Text']">
             Все просто,<br/>как раз-два-три
           </h2>
           <p className="text-xl text-[#475467] font-medium">Путь гостя к сытому счастью</p>

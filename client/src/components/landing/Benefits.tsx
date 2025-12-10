@@ -38,7 +38,7 @@ export function Benefits() {
     <section id="features" className="py-24 bg-white rounded-t-[3rem] -mt-10 relative z-10 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#101828] mb-6 font-['Plus_Jakarta_Sans']">
+          <h2 className="text-4xl md:text-5xl font-black text-[#101828] mb-6 font-['Golos_Text']">
             Результаты<br/>
             <span className="text-[#0057FF]">в первый месяц</span>
           </h2>

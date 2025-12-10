@@ -32,7 +32,7 @@ export function FAQ() {
   return (
     <section id="faq" className="py-24 bg-white">
       <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-        <h2 className="text-4xl md:text-5xl font-bold text-[#101828] mb-12 text-center font-['Plus_Jakarta_Sans']">
+        <h2 className="text-4xl md:text-5xl font-black text-[#101828] mb-12 text-center font-['Golos_Text']">
           Вопросы?<br/>Есть ответы!
         </h2>
 

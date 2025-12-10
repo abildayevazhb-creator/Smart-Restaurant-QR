@@ -12,7 +12,7 @@ export function ContactForm() {
       <div className="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
         <div className="bg-[#101828] rounded-[3rem] p-8 md:p-16 text-center text-white shadow-2xl border-4 border-[#3B82F6]">
           
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 font-['Plus_Jakarta_Sans']">Готов качать прибыль?</h2>
+          <h2 className="text-3xl md:text-5xl font-black mb-6 font-['Golos_Text']">Готов качать прибыль?</h2>
           <p className="text-gray-300 mb-10 max-w-xl mx-auto text-xl font-medium">
             Оставь заявку. Мы покажем демо, посчитаем выгоду и сделаем красиво.
           </p>

@@ -38,7 +38,7 @@ export function Features() {
     <section className="py-24 bg-white">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#101828] mb-6 font-['Plus_Jakarta_Sans']">
+          <h2 className="text-4xl md:text-5xl font-black text-[#101828] mb-6 font-['Golos_Text']">
             Весь арсенал<br/>в одной коробке
           </h2>
           <p className="text-xl text-[#475467] font-medium">

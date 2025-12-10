@@ -33,7 +33,7 @@ export function Calculator() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-8 font-['Plus_Jakarta_Sans'] leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black mb-8 font-['Golos_Text'] leading-tight">
                 Посчитайте<br/>свою <span className="text-[#0057FF]">выгоду</span>
               </h2>
               <p className="text-gray-300 mb-10 text-xl font-medium max-w-md">

@@ -23,7 +23,7 @@ export function Cases() {
   return (
     <section id="cases" className="py-24 bg-[#F3F4F6]">
       <div className="container mx-auto px-4 md:px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-[#101828] mb-16 text-center font-['Plus_Jakarta_Sans']">
+        <h2 className="text-4xl md:text-5xl font-black text-[#101828] mb-16 text-center font-['Golos_Text']">
           Цифры говорят<br/>сами за себя
         </h2>
 
