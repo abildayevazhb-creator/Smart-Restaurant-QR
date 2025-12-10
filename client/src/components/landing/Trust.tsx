@@ -15,7 +15,7 @@ export function Trust() {
     <section className="py-12 border-b border-gray-200 bg-white">
       <div className="container mx-auto px-4 md:px-6 text-center">
         <p className="text-sm font-semibold text-gray-500 mb-8 uppercase tracking-wider">
-          300+ заведений используют Smart Restaurant
+          Нам доверяют более +300 заведений
         </p>
         <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
           {brands.map((brand) => (
