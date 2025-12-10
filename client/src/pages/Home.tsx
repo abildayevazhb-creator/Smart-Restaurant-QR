@@ -4,6 +4,8 @@ import { Trust } from "@/components/landing/Trust";
 import { Benefits } from "@/components/landing/Benefits";
 import { Calculator } from "@/components/landing/Calculator";
 import { HowItWorks } from "@/components/landing/HowItWorks";
+import { Cases } from "@/components/landing/Cases";
+import { FAQ } from "@/components/landing/FAQ";
 import { ContactForm } from "@/components/landing/ContactForm";
 import { Footer } from "@/components/landing/Footer";
 import { FloatingButtons } from "@/components/landing/FloatingButtons";
