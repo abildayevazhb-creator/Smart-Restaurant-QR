@@ -45,79 +45,76 @@
 }
 
 :root {
-  /* Burger King Inspired Palette */
-  /* Red: #D62300 (Flame Red) -> HSL 4 100% 42% */
-  /* Brown: #502314 (Patty Brown) -> HSL 15 57% 20% */
-  /* Orange: #F58025 (Bun Orange) -> HSL 26 90% 55% */
-  /* Cream: #FBF6EF (Background) -> HSL 36 54% 96% */
-  /* Yellow: #FFC72C (Cheese) -> HSL 45 100% 58% */
+  /* Blue & Gray Palette */
+  /* Primary Blue: #0057FF -> HSL 220 100% 50% */
+  /* Background Gray: #F3F4F6 -> HSL 210 40% 96% */
+  /* Text Dark: #101828 -> HSL 220 43% 11% */
   
-  --background: 36 54% 96%;
-  --foreground: 15 57% 20%;
+  --background: 210 40% 96%;
+  --foreground: 220 43% 11%;
 
   --card: 0 0% 100%;
-  --card-foreground: 15 57% 20%;
+  --card-foreground: 220 43% 11%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 15 57% 20%;
+  --popover-foreground: 220 43% 11%;
 
-  --primary: 4 100% 42%;
+  --primary: 220 100% 50%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 26 90% 55%;
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222 47% 11%;
 
-  --muted: 36 30% 90%;
-  --muted-foreground: 15 30% 40%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
 
-  --accent: 45 100% 58%;
-  --accent-foreground: 15 57% 20%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222 47% 11%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 26 30% 85%;
-  --input: 26 30% 85%;
-  --ring: 4 100% 42%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 220 100% 50%;
 
-  --radius: 1rem; /* More rounded for friendly vibe */
+  --radius: 0.75rem;
 
-  --chart-1: 4 100% 42%;
-  --chart-2: 26 90% 55%;
-  --chart-3: 15 57% 20%;
-  --chart-4: 45 100% 58%;
+  --chart-1: 220 100% 50%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
   --chart-5: 27 87% 67%;
 }
 
 .dark {
-  /* Adapted Dark Mode for BK Vibe - Dark Roast Coffee / BBQ style */
-  --background: 15 57% 10%;
-  --foreground: 36 54% 96%;
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
 
-  --card: 15 50% 15%;
-  --card-foreground: 36 54% 96%;
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
 
-  --popover: 15 50% 15%;
-  --popover-foreground: 36 54% 96%;
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 98%;
 
-  --primary: 4 100% 50%;
+  --primary: 220 100% 50%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 26 90% 55%;
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
 
-  --muted: 15 30% 20%;
-  --muted-foreground: 26 30% 70%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
 
-  --accent: 15 30% 25%;
-  --accent-foreground: 36 54% 96%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 15 30% 25%;
-  --input: 15 30% 25%;
-  --ring: 4 100% 50%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
 }
 
 @layer base {
@@ -130,6 +127,6 @@
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    @apply text-foreground font-black uppercase tracking-tight;
+    @apply text-foreground font-bold tracking-tight;
   }
 }

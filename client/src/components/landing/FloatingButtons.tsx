@@ -6,10 +6,10 @@ export function FloatingButtons() {
     <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-4">
       <Button
         size="icon"
-        className="h-14 w-14 rounded-full bg-white text-[#502314] shadow-xl hover:bg-[#FBF6EF] border-2 border-[#502314]/10"
+        className="h-14 w-14 rounded-full bg-white text-[#101828] shadow-xl hover:bg-gray-50 border-2 border-gray-200"
         onClick={() => alert("AI Consultant Mockup: How can I help you optimize your menu?")}
       >
-        <Bot className="w-6 h-6 text-[#D62300]" />
+        <Bot className="w-6 h-6 text-[#0057FF]" />
       </Button>
       
       <a 

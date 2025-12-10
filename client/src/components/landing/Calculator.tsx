@@ -25,35 +25,35 @@ export function Calculator() {
   };
 
   return (
-    <section className="py-24 bg-[#502314] text-[#FBF6EF] overflow-hidden relative">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#D62300] rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#F58025] rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
+    <section className="py-24 bg-[#101828] text-white overflow-hidden relative">
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#0057FF] rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#3B82F6] rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-4xl md:text-5xl font-black mb-8 font-['Plus_Jakarta_Sans'] uppercase leading-tight">
-                Посчитай<br/>свою <span className="text-[#F58025]">выгоду</span>
+              <h2 className="text-4xl md:text-5xl font-bold mb-8 font-['Plus_Jakarta_Sans'] leading-tight">
+                Посчитайте<br/>свою <span className="text-[#0057FF]">выгоду</span>
               </h2>
-              <p className="text-[#FBF6EF]/80 mb-10 text-xl font-medium max-w-md">
+              <p className="text-gray-300 mb-10 text-xl font-medium max-w-md">
                 Введи пару цифр и узнай, сколько денег ты теряешь без Smart Restaurant.
               </p>
               
               {result ? (
                 <div className="space-y-6 animate-in zoom-in-95 duration-500">
                   <div className="p-8 bg-white/5 rounded-3xl backdrop-blur-md border border-white/10">
-                    <div className="text-sm text-[#FBF6EF]/60 font-bold uppercase tracking-wider mb-2">Рост выручки в месяц</div>
-                    <div className="text-5xl font-black text-[#F58025]">+{result.revenue.toLocaleString()} ₽</div>
+                    <div className="text-sm text-gray-400 font-bold uppercase tracking-wider mb-2">Рост выручки в месяц</div>
+                    <div className="text-5xl font-bold text-[#4ADE80]">+{result.revenue.toLocaleString()} ₽</div>
                   </div>
                   <div className="p-8 bg-white/5 rounded-3xl backdrop-blur-md border border-white/10">
-                    <div className="text-sm text-[#FBF6EF]/60 font-bold uppercase tracking-wider mb-2">Экономия на персонале</div>
-                    <div className="text-5xl font-black text-[#D62300]">{result.savings.toLocaleString()} ₽</div>
+                    <div className="text-sm text-gray-400 font-bold uppercase tracking-wider mb-2">Экономия на персонале</div>
+                    <div className="text-5xl font-bold text-[#60A5FA]">{result.savings.toLocaleString()} ₽</div>
                   </div>
                   <Button 
                     onClick={() => setResult(null)}
                     variant="ghost" 
-                    className="w-full text-[#FBF6EF] hover:bg-white/10 hover:text-white h-12 rounded-xl font-bold"
+                    className="w-full text-white hover:bg-white/10 hover:text-white h-12 rounded-xl font-bold"
                   >
                     Посчитать заново
                   </Button>
@@ -68,22 +68,22 @@ export function Calculator() {
               )}
             </div>
 
-            <div className="bg-[#FBF6EF] p-8 md:p-10 rounded-[2.5rem] shadow-2xl">
+            <div className="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-2xl text-[#101828]">
               <form onSubmit={calculate} className="space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="orders" className="text-[#502314] font-bold">Заказов в день</Label>
-                  <Input id="orders" name="orders" type="number" placeholder="150" required className="h-14 bg-white border-[#EADBC8] text-[#502314] text-lg rounded-xl focus:ring-[#D62300]" />
+                  <Label htmlFor="orders" className="text-[#101828] font-bold">Заказов в день</Label>
+                  <Input id="orders" name="orders" type="number" placeholder="150" required className="h-14 bg-gray-50 border-gray-200 text-[#101828] text-lg rounded-xl focus:ring-[#0057FF]" />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="check" className="text-[#502314] font-bold">Средний чек (₽)</Label>
-                  <Input id="check" name="check" type="number" placeholder="1200" required className="h-14 bg-white border-[#EADBC8] text-[#502314] text-lg rounded-xl focus:ring-[#D62300]" />
+                  <Label htmlFor="check" className="text-[#101828] font-bold">Средний чек (₽)</Label>
+                  <Input id="check" name="check" type="number" placeholder="1200" required className="h-14 bg-gray-50 border-gray-200 text-[#101828] text-lg rounded-xl focus:ring-[#0057FF]" />
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-[#502314] font-bold">Формат</Label>
+                  <Label className="text-[#101828] font-bold">Формат</Label>
                   <Select name="format">
-                    <SelectTrigger className="h-14 bg-white border-[#EADBC8] text-[#502314] text-lg rounded-xl focus:ring-[#D62300]">
+                    <SelectTrigger className="h-14 bg-gray-50 border-gray-200 text-[#101828] text-lg rounded-xl focus:ring-[#0057FF]">
                       <SelectValue placeholder="Выберите тип" />
                     </SelectTrigger>
                     <SelectContent>
@@ -96,11 +96,11 @@ export function Calculator() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="staff" className="text-[#502314] font-bold">Сотрудников в смене</Label>
-                  <Input id="staff" name="staff" type="number" placeholder="5" className="h-14 bg-white border-[#EADBC8] text-[#502314] text-lg rounded-xl focus:ring-[#D62300]" />
+                  <Label htmlFor="staff" className="text-[#101828] font-bold">Сотрудников в смене</Label>
+                  <Input id="staff" name="staff" type="number" placeholder="5" className="h-14 bg-gray-50 border-gray-200 text-[#101828] text-lg rounded-xl focus:ring-[#0057FF]" />
                 </div>
 
-                <Button type="submit" size="lg" className="w-full h-16 bg-[#D62300] hover:bg-[#B01C00] text-white text-xl font-black uppercase tracking-wide rounded-full mt-4 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                <Button type="submit" size="lg" className="w-full h-16 bg-[#0057FF] hover:bg-[#004ad9] text-white text-xl font-bold rounded-full mt-4 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
                   Рассчитать прибыль
                 </Button>
               </form>
