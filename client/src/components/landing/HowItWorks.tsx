@@ -1,36 +1,45 @@
-import { Scan, Sparkles, Wallet, ArrowRight, TrendingUp, Clock, Database } from "lucide-react";
-import step1Image from "@assets/generated_images/couple_scanning_qr_code_in_cafe.png";
-import step2Image from "@assets/generated_images/smartphone_showing_food_upsell_in_restaurant.png";
-import step3Image from "@assets/generated_images/smartphone_payment_success_screen.png";
+import { Scan, UtensilsCrossed, MessageSquareHeart, ArrowRight, User, Briefcase, ChevronDown } from "lucide-react";
 
 export function HowItWorks() {
   const steps = [
     {
-      id: "01",
-      title: "Гость сканирует QR",
-      desc: "Никаких приложений и регистраций. Камера наводится на код — красивое меню открывается мгновенно.",
-      impactIcon: Clock,
-      impactText: "Официант не тратит 10 минут на подачу меню",
-      image: step1Image,
-      reverse: false
+      step: "01",
+      title: "Заказ",
+      guest: {
+        text: "Сканирует QR, выбирает блюда по фото и оплачивает в 1 клик. Без ожидания меню.",
+        highlight: "Быстро и удобно"
+      },
+      owner: {
+        text: "Получает оплаченный заказ на кухню. Официант не тратит время на прием заказа.",
+        highlight: "Экономия времени"
+      },
+      icon: Scan
     },
     {
-      id: "02",
-      title: "Собирает идеальный заказ",
-      desc: "Система сама предложит соус к картошке или напиток к десерту. Гость видит вкусные фото и заказывает больше.",
-      impactIcon: TrendingUp,
-      impactText: "Средний чек растет на 25-30% автоматически",
-      image: step2Image,
-      reverse: true
+      step: "02",
+      title: "Дозаказ",
+      guest: {
+        text: "Захотел десерт? Просто добавил в корзину и оплатил. Не нужно звать официанта.",
+        highlight: "Свобода выбора"
+      },
+      owner: {
+        text: "Система сама предложит напиток или соус. Средний чек растет без участия персонала.",
+        highlight: "Рост чека +30%"
+      },
+      icon: UtensilsCrossed
     },
     {
-      id: "03",
-      title: "Оплачивает в 1 касание",
-      desc: "Apple Pay, Google Pay или карта. Счет оплачен, чек отправлен на почту. Гость доволен и свободен.",
-      impactIcon: Database,
-      impactText: "Деньги сразу у вас, контакты гостя в базе",
-      image: step3Image,
-      reverse: false
+      step: "03",
+      title: "Лояльность",
+      guest: {
+        text: "Счастлив от быстрого сервиса. Оставляет отзыв и получает бонусы на следующий визит.",
+        highlight: "Приятные эмоции"
+      },
+      owner: {
+        text: "Собирает базу гостей, получает отличные отзывы и возвращает клиентов рассылками.",
+        highlight: "База клиентов и рейтинг"
+      },
+      icon: MessageSquareHeart
     }
   ];
 
@@ -41,75 +50,78 @@ export function HowItWorks() {
           <h2 className="text-4xl md:text-5xl font-black text-[#101828] mb-6 font-['Golos_Text']">
             Все просто,<br/>как раз-два-три
           </h2>
-          <p className="text-xl text-[#475467] font-medium max-w-2xl mx-auto">
-            Идеальный путь гостя, который приносит прибыль заведению
-          </p>
+          <div className="flex items-center justify-center gap-8 text-sm font-bold uppercase tracking-widest text-[#98A2B3]">
+            <div className="flex items-center gap-2">
+              <User className="w-5 h-5 text-[#0057FF]" />
+              <span>Гость</span>
+            </div>
+            <div className="w-12 h-[1px] bg-gray-200"></div>
+            <div className="flex items-center gap-2">
+              <Briefcase className="w-5 h-5 text-[#101828]" />
+              <span>Владелец</span>
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-24 md:gap-32 relative">
-          {/* Connector Line (Desktop) */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#F3F4F6] via-[#0057FF]/20 to-[#F3F4F6] -translate-x-1/2 z-0"></div>
+        <div className="relative max-w-5xl mx-auto">
+          {/* Central Line */}
+          <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gray-100 -translate-x-1/2 hidden md:block"></div>
 
-          {steps.map((step, i) => (
-            <div key={i} className={`relative flex flex-col md:flex-row items-center gap-12 md:gap-24 ${step.reverse ? 'md:flex-row-reverse' : ''}`}>
-              
-              {/* Image Side */}
-              <div className="flex-1 relative group z-10 w-full">
-                <div className={`absolute inset-0 bg-[#0057FF] rounded-[2.5rem] rotate-6 opacity-5 group-hover:rotate-3 transition-transform duration-500 ${step.reverse ? '-rotate-6 group-hover:-rotate-3' : ''}`}></div>
-                <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] group-hover:-translate-y-2 transition-transform duration-500">
-                  <img 
-                    src={step.image} 
-                    alt={step.title} 
-                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
-                  />
-                  
-                  {/* Floating Badge */}
-                  <div className={`absolute bottom-6 ${step.reverse ? 'right-6' : 'left-6'} bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/50 max-w-[200px]`}>
-                    <div className="flex items-center gap-2 text-[#0057FF] font-bold text-sm mb-1">
-                      <step.impactIcon className="w-4 h-4" />
-                      <span>Результат</span>
-                    </div>
-                    <p className="text-xs font-semibold text-[#101828] leading-tight">
-                      {step.impactText}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Number Bubble for Desktop */}
-                <div className={`hidden md:flex absolute top-1/2 -translate-y-1/2 w-16 h-16 bg-white border-4 border-[#F3F4F6] rounded-full items-center justify-center font-black text-2xl text-[#98A2B3] z-20 shadow-lg group-hover:border-[#0057FF] group-hover:text-[#0057FF] transition-colors duration-300
-                  ${step.reverse ? 'left-auto -right-20 translate-x-1/2' : 'right-auto -left-20 -translate-x-1/2'}
-                  ${step.reverse ? 'lg:-right-[6.5rem]' : 'lg:-left-[6.5rem]'} 
-                `}>
-                  {step.id}
-                </div>
-              </div>
-
-              {/* Text Side */}
-              <div className="flex-1 text-center md:text-left z-10">
-                <div className="md:hidden inline-block px-4 py-1 rounded-full bg-[#F3F4F6] text-[#0057FF] font-black mb-4">
-                  Шаг {step.id}
-                </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-[#101828] mb-6 font-['Golos_Text'] leading-tight">
-                  {step.title}
-                </h3>
-                <p className="text-xl text-[#475467] font-medium leading-relaxed mb-8">
-                  {step.desc}
-                </p>
+          <div className="flex flex-col gap-12 md:gap-24">
+            {steps.map((step, i) => (
+              <div key={i} className="relative grid md:grid-cols-2 gap-8 md:gap-24 items-center group">
                 
-                {/* Mobile Impact Card */}
-                <div className="md:hidden bg-[#F9FAFB] p-4 rounded-2xl border border-gray-100 flex items-center gap-4 text-left">
-                  <div className="w-10 h-10 rounded-full bg-[#0057FF]/10 flex items-center justify-center shrink-0">
-                    <step.impactIcon className="w-5 h-5 text-[#0057FF]" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold uppercase text-[#98A2B3] mb-1">Для бизнеса</div>
-                    <div className="text-sm font-bold text-[#101828]">{step.impactText}</div>
+                {/* Center Number Bubble */}
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white border-4 border-[#F3F4F6] flex items-center justify-center z-10 hidden md:flex shadow-lg group-hover:scale-110 group-hover:border-[#0057FF] transition-all duration-300">
+                  <span className="font-black text-xl text-[#98A2B3] group-hover:text-[#0057FF]">{step.step}</span>
+                </div>
+
+                {/* Mobile Number Bubble */}
+                <div className="md:hidden flex justify-center mb-4">
+                  <div className="w-12 h-12 rounded-full bg-[#0057FF] text-white flex items-center justify-center font-bold text-lg shadow-lg">
+                    {step.step}
                   </div>
                 </div>
-              </div>
 
+                {/* Left Side (Guest) */}
+                <div className="text-center md:text-right p-8 rounded-3xl bg-[#F9FAFB] md:bg-transparent md:p-0 hover:bg-[#F9FAFB] transition-colors duration-300 md:border-0 border border-gray-100">
+                  <div className="md:hidden flex items-center justify-center gap-2 mb-4 text-[#0057FF] font-bold uppercase text-xs tracking-wider">
+                    <User className="w-4 h-4" /> Гость
+                  </div>
+                  <h3 className="text-2xl font-bold text-[#101828] mb-3 md:hidden">{step.title}</h3>
+                  <div className="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-[#0057FF] text-sm font-bold mb-4">
+                    {step.guest.highlight}
+                  </div>
+                  <p className="text-[#475467] font-medium leading-relaxed">
+                    {step.guest.text}
+                  </p>
+                </div>
+
+                {/* Right Side (Owner) */}
+                <div className="text-center md:text-left p-8 rounded-3xl bg-[#101828] text-white md:bg-transparent md:text-[#101828] md:p-0 hover:bg-[#101828] hover:text-white transition-colors duration-300 group md:border-0 border border-gray-800">
+                  <div className="md:hidden flex items-center justify-center gap-2 mb-4 text-gray-400 font-bold uppercase text-xs tracking-wider">
+                    <Briefcase className="w-4 h-4" /> Владелец
+                  </div>
+                  <div className="inline-block px-4 py-1.5 rounded-full bg-[#101828] text-white md:bg-gray-100 md:text-[#101828] md:group-hover:bg-white/20 md:group-hover:text-white text-sm font-bold mb-4 transition-colors">
+                    {step.owner.highlight}
+                  </div>
+                  <p className="text-gray-300 md:text-[#475467] md:group-hover:text-gray-300 font-medium leading-relaxed transition-colors">
+                    {step.owner.text}
+                  </p>
+                </div>
+
+              </div>
+            ))}
+          </div>
+
+          {/* Final Call to Action Arrow */}
+          <div className="flex justify-center mt-20">
+            <div className="flex flex-col items-center gap-4 animate-bounce">
+              <span className="text-sm font-bold text-[#98A2B3] uppercase tracking-widest">Результат</span>
+              <ChevronDown className="w-8 h-8 text-[#0057FF]" />
             </div>
-          ))}
+          </div>
+
         </div>
       </div>
     </section>
