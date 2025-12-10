@@ -2,13 +2,17 @@ import imLogo from "@assets/generated_images/minimalist_logo_for_i'm_cafe.png";
 import travelersLogo from "@assets/generated_images/logo_for_traveler's_coffee.png";
 import mammaMiaLogo from "@assets/generated_images/logo_for_mamma_mia_group.png";
 import bahandiLogo from "@assets/generated_images/logo_for_bahandi_burger.png";
+import mixueLogo from "@assets/generated_images/logo_for_mixue_ice_cream_&_tea.png";
+import lanzhouLogo from "@assets/generated_images/logo_for_lanzhou_noodle.png";
 
 export function Trust() {
   const brands = [
     { name: "i'm", logo: imLogo },
     { name: "Traveler's Coffee", logo: travelersLogo },
     { name: "Mamma Mia Group", logo: mammaMiaLogo },
-    { name: "Bahandi", logo: bahandiLogo }
+    { name: "Bahandi", logo: bahandiLogo },
+    { name: "Mixue", logo: mixueLogo },
+    { name: "Lanzhou", logo: lanzhouLogo }
   ];
 
   return (
